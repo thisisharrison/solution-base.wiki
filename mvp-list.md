@@ -35,12 +35,15 @@ SolutionBase is a social platform for users to address global sustainability iss
   + Logged in users can bookmark a topic and a post 
   + Logged in users can delete and change their bookmark
 
-### 8. Bonus: Profile
+### 8. Bonus: Search
+  + Users can search posts and topics in Nav Bar
+
+### 9. Bonus: Profile
   + Logged in users can view private dashboard
   + Logged in users can view posts they made
   + Logged in users can view posts they rated
   + Logged in users can view posts they commented
   + Logged in users can view posts they bookmarked
 
-### 8. Production README
+### 10. Production README
 
