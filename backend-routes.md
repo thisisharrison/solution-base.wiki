@@ -14,7 +14,7 @@
 + `POST /api/session` - log in
 + `DELETE /api/session` - log out
 
-### `topic`
+### `topics`
 + `GET /api/topics` - returns all topics and top posts
 + `GET /api/topics/:id` - returns topic and top posts
 
