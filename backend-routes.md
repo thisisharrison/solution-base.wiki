@@ -32,9 +32,11 @@
 + `DELETE /api/comments/:id` - delete a comment
 
 ### `ratings`
-+ `POST /api/ratings` - rate a post/comment
++ `POST /api/posts/:id/ratings` - rate a comment (may change to upvote and downvote)
++ `POST /api/comments/:id/ratings` - rate a comment
 + `DELETE /api/ratings/:id` - delete a rating
 
 ### `bookmarks`
-+ `POST /api/bookmarks` - bookmark a topic/post
++ `POST /api/topics/:id/bookmarks` - bookmark a topic/post (may change to bookmark, unbookmark)
++ `POST /api/posts/:id/bookmarks` - bookmark a topic/post
 + `DELETE /api/bookmarks/:id` - delete a bookmark

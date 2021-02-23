@@ -25,6 +25,20 @@ user --|< posts >|-- topics
 | `parent_post_id` |  integer  | not required, default null, foreign key, indexed |
 | `title`          |  string   | required                                         |
 | `text`           |  string   | required                                         |
+| `type`           |  string   | inclusion (problem, solution)                    |
+
+<!-- Solution to a Topic -->
+parent_post_id :null
+topic_id :1
+type :solution
+<!-- Solution to a Problem -->
+parent_post_id :1
+topic_id :1
+type :solution
+<!-- Problem to a Topic -->
+parent_post_id :null
+topic_id :1
+type :problem
 
 ## `Comment`
 post --|< comments >|-- user
