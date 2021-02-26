@@ -7,48 +7,59 @@
 | `username`        |  string   | required, indexed, unique |
 | `email`           |  string   | required, indexed, unqiue |
 | `password_digest` |  string   | required                  |
-| `session_token`   |  string   | required, unique          |
+| `session_token`   |  string   | required, indexed, unique |
 
 ## `Topic`
-| column name | data type | details               |
-|:------------|:---------:|:----------------------|
-| `id`        |  integer  | required, primary key |
-| `name`      |  string   | required, indexed     |
+| column name   | data type | details               |
+|:--------------|:---------:|:----------------------|
+| `id`          |  integer  | required, primary key |
+| `name`        |  string   | required, indexed     |
+| `description` |  string   | required              |
 
 ## `Post`
-user --|< posts >|-- topics
-| column name      | data type | details                                          |
-|:-----------------|:---------:|:-------------------------------------------------|
-| `id`             |  integer  | required, primary key                            |
-| `author_id`      |  integer  | required, foreign key, indexed                   |
-| `topic_id`       |  integer  | required, foreign key, indexed                   |
-| `parent_post_id` |  integer  | not required, default null, foreign key, indexed |
-| `title`          |  string   | required                                         |
-| `text`           |  string   | required                                         |
-| `type`           |  string   | inclusion (problem, solution)                    |
+user -|-< posts
+post -|-< solutions (through problem_id)
+| column name  | data type | details                                          |
+|:-------------|:---------:|:-------------------------------------------------|
+| `id`         |  integer  | required, primary key                            |
+| `author_id`  |  integer  | required, foreign key, indexed                   |
+| `problem_id` |  integer  | not required, default null, foreign key, indexed |
+| `title`      |  string   | required                                         |
+| `body`       |  string   | required                                         |
+| `post_type`  |  string   | inclusion (problem, solution)                    |
+```rb
+# Solution to a Topic
+Topic.posts (through TopicPost)
+  .where(post_type = solution and problem_id = null)
+# Solution to a Problem
+Posts.solutions (through Post)
+  .where(post_type = solution and problem_id = id)
+# Problem to a Topic
+Topic.posts (through TopicPost)
+  .where(post_type = problem)
+# for reference
+# https://api.stackexchange.com/docs/types/post
+```
 
-<!-- Solution to a Topic -->
-parent_post_id :null
-topic_id :1
-type :solution
-<!-- Solution to a Problem -->
-parent_post_id :1
-topic_id :1
-type :solution
-<!-- Problem to a Topic -->
-parent_post_id :null
-topic_id :1
-type :problem
+## `PostTopics`
+topic -|< posts
+post -|< topics
+| column name | data type | details                        |
+|:------------|:---------:|:-------------------------------|
+| `id`        |  integer  | required, primary key          |
+| `post_id`   |  integer  | required, foreign key, indexed |
+| `topic_id`  |  integer  | required, foreign key, indexed |
 
 ## `Comment`
-post --|< comments >|-- user
+post -|< comments
+user -|-< comments
 | column name         | data type | details                                          |
 |:--------------------|:---------:|:-------------------------------------------------|
 | `id`                |  integer  | required, primary key                            |
 | `author_id`         |  integer  | required, foreign key                            |
 | `post_id`           |  integer  | required, foreign key, indexed                   |
 | `parent_comment_id` |  integer  | not required, default null, foreign key, indexed |
-| `text`              |  string   | required                                         |
+| `body`              |  string   | required                                         |
 
 ## `Bookmark`
 topic --|-< bookmarks
