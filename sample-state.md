@@ -33,6 +33,15 @@
         parent_comment_id: null
         postId: 1
       }
+    },
+    topics: {
+      1: {
+        name: 
+        description:
+        posts: [
+          {...}
+        ]
+      }
     }
   },
   ui: {
