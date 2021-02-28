@@ -64,19 +64,21 @@ user -|-< comments
 ## `Bookmark`
 topic --|-< bookmarks
 post --|< bookmarks
-| column name         | data type | details               |
-|:--------------------|:---------:|:----------------------|
-| `id`                |  integer  | required, primary key |
-| `user_id`           |  integer  | required, foreign key |
-| `bookmarkable_id`   |  integer  | required, indexed     |
-| `bookmarkable_type` |  string   | required, indexed     |
+user, bookmarkable_id, bookmarkable_type is unique
+| column name         | data type | details                       |
+|:--------------------|:---------:|:------------------------------|
+| `id`                |  integer  | required, primary key         |
+| `user_id`           |  integer  | required, foreign key, unique |
+| `bookmarkable_id`   |  integer  | required, indexed, unique     |
+| `bookmarkable_type` |  string   | required, indexed, unique     |
 
-## `Rating`
-post --|-< ratings
-comment --|< ratings
-| column name    | data type | details               |
-|:---------------|:---------:|:----------------------|
-| `id`           |  integer  | required, primary key |
-| `user_id`      |  integer  | required, foreign key |
-| `ratable_id`   |  integer  | required, indexed     |
-| `ratable_type` |  string   | required, indexed     |
+## `Votes`
+post --|-< votes
+comment --|< votes
+user, voteable_id, voteable_type is unique
+| column name     | data type | details                       |
+|:----------------|:---------:|:------------------------------|
+| `id`            |  integer  | required, primary key         |
+| `user_id`       |  integer  | required, foreign key, unique |
+| `voteable_id`   |  integer  | required, indexed, unique     |
+| `voteable_type` |  string   | required, indexed, unqiue     |

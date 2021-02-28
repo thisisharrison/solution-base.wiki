@@ -25,11 +25,11 @@ SolutionBase is a social platform for users to address global sustainability iss
   + Users can view comments on a post detail page
   + Users can sort posts by most comments in home page
 
-### 6. Ratings
-  + Logged in users can rate a post and a comment
-  + Logged in users can delete and change their rating 
-  + Users can view rating on a post detail page and post item
-  + Users can sort posts by most ratings in home page
+### 6. Votes
+  + Logged in users can upvote a post and a comment
+  + Logged in users can remove their vote
+  + Users can view votes on a post detail page and post item
+  + Users can sort posts by votes in home page
 
 ### 7. Bookmarks
   + Logged in users can bookmark a topic and a post 

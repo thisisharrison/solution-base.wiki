@@ -1,7 +1,7 @@
 Welcome to the SolutionBase wiki!
 
 # SolutionBase Design Documents
-[SolutionBase Live - Comming Soon]()
+[SolutionBase Live - Coming Soon](https://solution-base.herokuapp.com/)
 
 + [MVP list](mvp-list)
 + [Schema](schema)
