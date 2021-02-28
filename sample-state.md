@@ -5,6 +5,10 @@
     current_user: {
       1: {
         id: 1
+      },
+      bookmarks: {
+        topics: [1],
+        posts: [1]
       }
     }
     posts: {
