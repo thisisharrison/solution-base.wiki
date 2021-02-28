@@ -31,14 +31,15 @@
 + `PATCH /api/comments/:id` - edit a comment
 + `DELETE /api/comments/:id` - delete a comment
 
+<!-- Use current user to post and delete -->
 ### `votes`
 + `POST /api/posts/:id/upvote` - vote a post
 + `POST /api/comments/:id/upvote` - vote a comment
-+ `POST /api/posts/:id/downvote` - remove vote
-+ `POST /api/comments/:id/downvote` - remove vote
++ `DELETE /api/posts/:id/unvote` - remove vote
++ `DELETE /api/comments/:id/unvote` - remove vote
 
 ### `bookmarks`
 + `POST /api/topics/:id/bookmark` - bookmark a topic
 + `POST /api/posts/:id/bookmark` - bookmark a post
-+ `POST /api/topics/:id/unbookmark` - unbookmark a topic
-+ `POST /api/posts/:id/unbookmark` - unbookmark a post
++ `DELETE /api/topics/:id/unbookmark` - unbookmark a topic
++ `DELETE /api/posts/:id/unbookmark` - unbookmark a post

@@ -82,3 +82,4 @@ user, voteable_id, voteable_type is unique
 | `user_id`       |  integer  | required, foreign key, unique |
 | `voteable_id`   |  integer  | required, indexed, unique     |
 | `voteable_type` |  string   | required, indexed, unqiue     |
+| `value`         |  integer  | required, default 1   |
