@@ -16,10 +16,10 @@
         id: 1,
         title, 
         text,
-        author_id, 
-        author_name,
-        rating,
-        bookmarked,
+        author: {id: 300, username: "Pete"}
+        votes,
+        hasVoted,
+        hasBookmarked,
         comments: {
           1: {
             id: 1,
@@ -35,7 +35,9 @@
         body: "..."
         id: 1
         parent_comment_id: null
-        postId: 1
+        postId: 1,
+        votes,
+        hasVoted
       }
     },
     topics: {
@@ -44,7 +46,8 @@
         description:
         posts: [
           {...}
-        ]
+        ],
+        hasBookmarked
       }
     }
   },

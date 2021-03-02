@@ -76,10 +76,10 @@ user, bookmarkable_id, bookmarkable_type is unique
 post --|-< votes
 comment --|< votes
 user, voteable_id, voteable_type is unique
+We will count #count in Post view to count number of votes
 | column name     | data type | details                       |
 |:----------------|:---------:|:------------------------------|
 | `id`            |  integer  | required, primary key         |
 | `user_id`       |  integer  | required, foreign key, unique |
 | `voteable_id`   |  integer  | required, indexed, unique     |
 | `voteable_type` |  string   | required, indexed, unqiue     |
-| `value`         |  integer  | required, default 1   |
