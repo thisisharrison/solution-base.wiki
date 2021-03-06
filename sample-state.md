@@ -64,6 +64,11 @@
   },
   session: {
     user: currentUserId
+  }, 
+  errors: {
+    session,
+    posts,
+    comments
   }
 }
 ```
