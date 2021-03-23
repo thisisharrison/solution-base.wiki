@@ -1,45 +1,44 @@
 ## Frontend Routes
 
+- `/*`
+  - `Greeting`
+  - `PostNotice`
+  - `SessionForm`
+
 - `/`
   - `Homepage`
-    - `SearchContainer`
-      - `FilterForm`
-  - `FeedContainer`
+    - `Hero`
+    - `Search`
+      - `Topic`
+      - `PostType`
+      - `Sorting`
     - `PostIndex`
       - `PostIndexItem`
         - `Rate`
         - `Bookmark`
-  - `PostForm`
-
-- `/login`
-  - `SessionForm`
-
-- `/signup`
-  - `SessionForm`
+    - `PostForm`
 
 - `/post/:id`
-  - `PostShow`
-  - `Rate`
-  - `Bookmark`
+  - `PostShowContainer`
+    - `PostDetail`
+      - `Rate`
+      - `Bookmark`
+  - `PostForm`
   - `CommentForm`
   - `CommentIndex`
     - `CommentIndexItem`
       - `Rate`
-
-- `/post/:id/edit`
-  - `PostForm`
-
-- `/topics`
-  - `Splash` (maybe Topic Detail)
-  - `Bookmark`
+      - `CommentForm`
 
 - `/topics:id`
-  - `Bookmark`
-  - `SearchContainer`
-    - `FilterForm`
-  - `FeedContainer`
-    - `PostIndex`
-      - `PostIndexItem`
-        - `Rate`
-        - `Bookmark`
+  - `Hero`
+    - `Bookmark`
+  - `Search`
+      - `Topic`
+      - `PostType`
+      - `Sorting`
   - `PostForm`
+  - `PostIndex`
+    - `PostIndexItem`
+      - `Rate`
+      - `Bookmark`

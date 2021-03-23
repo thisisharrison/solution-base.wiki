@@ -13,10 +13,12 @@
 ### `session`
 + `POST /api/session` - log in
 + `DELETE /api/session` - log out
++ `POST /api/demo` - log in demo account
 
 ### `topics`
 + `GET /api/topics` - returns all topics and top posts
 + `GET /api/topics/:id` - returns topic and top posts
++ `GET /api/topic_names` - returns topic names and ids
 
 ### `posts`
 + `GET /api/posts` - returns relevant posts (filtered by data/params)

@@ -9,8 +9,12 @@
       bookmarks: {
         topics: [1],
         posts: [1]
+      },
+      votes: {
+        posts,
+        comments
       }
-    }
+    },
     posts: {
       1: {
         id: 1,
@@ -20,14 +24,10 @@
         votes,
         hasVoted,
         hasBookmarked,
-        comments: {
-          1: {
-            id: 1,
-            author: {id: 300, username: "Pete"}
-            ...
-          }
-        }
-      }
+        commentIds: [1]
+      },
+      postOrder,
+      new
     },
     comments: {
       1: {
@@ -49,17 +49,41 @@
         ],
         hasBookmarked
       }
+    },
+    topicNames
+  },
+  filter: {
+    topic: {
+      sort,
+      post_type
+    },
+    homepage: {
+      sort,
+      post_type
     }
   },
   ui: {
-    loading: {},
-    prompts: {},
-    search: {
-      sortBy,
-      filter: {
-        topic,
-        solutionsOnly,
-      }
+    greeting: {
+      demo, 
+      info
+    }
+    notice: {
+      post
+    }
+    loading: {
+      indexLoading,
+      itemLoading
+    },
+    modal: {
+      postEdit,
+      postNew,
+      postPreview,
+      sessionForm
+    },
+    comments: {
+      replyFormOpen,
+      newFormOpen,
+      editFormOpen
     }
   },
   session: {
@@ -67,8 +91,8 @@
   }, 
   errors: {
     session,
-    posts,
-    comments
+    post,
+    comment
   }
 }
 ```
